@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Halaman Tidak Ditemukan (404) — HRMatrix Indonesia</title>
+  <script>
+    // SPA fallback redirect ONLY for interactive browsers when static host serves 404.html on clean app paths.
+    // Never redirect search crawlers or non-HTML static files to prevent Soft-404 and redirect errors in Search Console.
+    (function() {
+      var ua = navigator.userAgent || '';
+      if (/(googlebot|google-inspectiontool|bingbot|duckduckbot|yandexbot|baiduspider|applebot|slurp|crawler|spider)/i.test(ua)) {
+        return;
+      }
+
+      var path = window.location.pathname || '';
+      var search = window.location.search || '';
+      var hash = window.location.hash || '';
+
+      if (path === '/' || path === '' || path === '/index.html') {
+        return;
+      }
+
+      if (path === '/sitemap' || path === '/sitemap/') {
+        window.location.replace('/sitemap.xml');
+        return;
+      }
+
+      if (path === '/sitemap.xml' || path === '/robots.txt' || path === '/llms.txt') {
+        return;
+      }
+
+      if (search.indexOf('redirect=') !== -1) {
+        return;
+      }
+
+      var target = path + search + hash;
+      try {
+        sessionStorage.setItem('hrmatrix_spa_redirect', target);
+      } catch (e) {}
+
+      window.location.replace('/?redirect=' + encodeURIComponent(target));
+    })();
+  </script>
+</head>
+<body style="margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #ffffff; display: flex; align-items: center; justify-content: center; min-height: 100dvh;">
+  <main style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #334155; padding: 24px;">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" width="48" height="48" aria-hidden="true" style="margin-bottom: 12px;">
+      <rect x="8" y="8" width="22" height="84" rx="11" fill="#2563EB" />
+      <rect x="70" y="8" width="22" height="84" rx="11" fill="#16A34A" />
+      <circle cx="50" cy="22" r="13" fill="#F59E0B" />
+      <path d="M 19 42 C 28 72, 72 72, 81 42 C 73 56, 27 56, 19 42 Z" fill="#2563EB" />
+    </svg>
+    <noscript>
+      <a href="https://hrmatrix.my.id/" style="font-size: 13px; font-weight: 600; color: #2563eb; text-decoration: none;">Kembali ke HRMatrix</a>
+    </noscript>
+  </main>
+</body>
+</html>

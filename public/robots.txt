@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+Allow: /gambar/
+Disallow: /api/
+Disallow: /*?*redirect=
+Disallow: /*?*data=clear
+
+User-agent: Googlebot
+Allow: /
+Allow: /gambar/
+Disallow: /api/
+Disallow: /*?*redirect=
+Disallow: /*?*data=clear
+
+User-agent: Googlebot-Image
+Allow: /gambar/
+Allow: /gambar/logo.webp
+Allow: /gambar/metatag.webp
+
+Sitemap: https://hrmatrix.my.id/sitemap.xml

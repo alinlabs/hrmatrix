@@ -1,0 +1,13 @@
+# Contoh konfigurasi Cloudflare Wrangler untuk HRMatrix D1.
+# Salin menjadi `wrangler.toml` HANYA ketika Anda siap deploy backend ke Cloudflare.
+# JANGAN simpan API token / secret di file ini (gunakan `wrangler secret put`).
+
+name = "hrmatrix-api"
+compatibility_date = "2026-12-01"
+# main = "worker/index.ts"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hrmatrix-prod"
+database_id = "REPLACE_WITH_YOUR_CLOUDFLARE_D1_DATABASE_ID"
+migrations_dir = "db/migrations"
